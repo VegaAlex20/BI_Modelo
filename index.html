@@ -1,11 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Data Warehouse · Esquema Galaxia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-    <h1>Hola</h1>
+
+    <div id="header">
+        <div id="header-top">
+            <h1>DW Modelo <span>· Dupla 5</span></h1>
+            <span class="header-badge">v2</span>
+            <div class="spacer"></div>
+            <div id="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-dot" style="background:#22c55e"></div><span class="stat-val">6</span> HECHOS
+                </div>
+                <div class="stat-item">
+                    <div class="stat-dot" style="background:#64748b"></div><span class="stat-val">12</span> DIMS
+                </div>
+                <div class="stat-item">
+                    <div class="stat-dot" style="background:#a78bfa"></div><span class="stat-val">4</span> DATAMARTS
+                </div>
+            </div>
+            <div style="width:1px;height:20px;background:var(--border2);margin:0 8px;"></div>
+            <button class="hbtn active" id="btn-expand-all">EXPANDIR TODO</button>
+            <button class="hbtn" id="btn-collapse-all">COLAPSAR</button>
+        </div>
+
+        <div style="display:flex;border-top:1px solid var(--border);">
+            <div id="btn-all" class="active">TODAS</div>
+            <div id="fact-strip"></div>
+        </div>
+    </div>
+
+    <div id="fact-panel">
+        <div class="panel-inner" id="panel-inner"></div>
+    </div>
+
+    <div id="tooltip"></div>
+
+    <div id="canvas-wrap">
+        <div id="canvas">
+            <div id="stars"></div>
+            <svg id="lines-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+    </div>
+
+    <div id="legend">
+        <div class="leg-title">Datamarts</div>
+        <div class="leg-item">
+            <div class="leg-dot" style="background:#22c55e"></div>Comercial
+        </div>
+        <div class="leg-item">
+            <div class="leg-dot" style="background:#3b82f6"></div>Ops · Tramo
+        </div>
+        <div class="leg-item">
+            <div class="leg-dot" style="background:#06b6d4"></div>Ops · SLA
+        </div>
+        <div class="leg-item">
+            <div class="leg-dot" style="background:#a855f7"></div>Finanzas · Factura
+        </div>
+        <div class="leg-item">
+            <div class="leg-dot" style="background:#f97316"></div>Finanzas · Pago
+        </div>
+        <div class="leg-item">
+            <div class="leg-dot" style="background:#f59e0b"></div>Costos / RRHH
+        </div>
+        <div class="leg-item">
+            <div class="leg-dot" style="background:#1e3a5f;border:1px solid #3a5a80"></div>Dimensiones
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
 </body>
+
 </html>
